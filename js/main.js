@@ -5,7 +5,11 @@ document.addEventListener("DOMContentLoaded", () => {
    ui.renderizarPensamentos()
 
    const formularioPensamento = document.getElementById("pensamento-form")
-   formularioPensamento.addEventListener("submit", manipularSubmissaoFormulario)
+   const botaoCancelar = document.getElementById("botao-cancelar")
+
+
+   formularioPensamento.addEventListener("submit", manipularSubmissaoFormulario) 
+   botaoCancelar.addEventListener("click", manipularCancelamento)
 })
 
 async function manipularSubmissaoFormulario(event) {
@@ -22,4 +26,8 @@ async function manipularSubmissaoFormulario(event) {
       alert("Erro ao salvar pensamentos")
 
    }
+}
+
+function manipularCancelamento() {
+   ui.limparFormulario();
 }
