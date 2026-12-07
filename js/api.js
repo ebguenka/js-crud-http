@@ -1,7 +1,9 @@
+const URL_BASE = "http://localhost:3000"  // Don't Repeat Yourself (Não crie código repetitivo)
+
 const api = {
     async buscarPensamentos() {
         try {
-            const response = await fetch('http://localhost:3000/pensamentos') // o fetch realiza um GET por padrão,não precisamos explicitar
+            const response = await fetch(`${URL_BASE}/pensamentos`) // o fetch realiza um GET por padrão,não precisamos explicitar
             return await response.json()
         }
         catch {
@@ -12,7 +14,7 @@ const api = {
 
    async salvarPensamentos(pensamento) {
         try {
-            const response = await fetch('http://localhost:3000/pensamentos', {
+            const response = await fetch(`${URL_BASE}/pensamentos`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json" //Content-Type, informa o tipo de conteúdo que estamos enviando nessa requisição, conteúdo em JSON.
@@ -29,7 +31,7 @@ const api = {
 
     async buscarPensamentosPorId(id) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${id}`)
+            const response = await fetch(`${URL_BASE}/pensamentos/${id}`)
             return await response.json()
         }
         catch {
@@ -40,7 +42,7 @@ const api = {
 
     async editarPensamento(pensamento) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${pensamento.id}`, {
+            const response = await fetch(`${URL_BASE}/pensamentos/${pensamento.id}`, {
                 method: "PUT",
                 headers: {
                     "Content-type": "application/json"
@@ -54,6 +56,17 @@ const api = {
             throw error
         }
     },
+    async excluirPensamento(id) {
+        try {
+            const response = await fetch(`${URL_BASE}/pensamentos/${id}`, {
+                method: "DELETE",
+            })
+        }
+        catch {
+            alert('erro ao excluir um pensamento')
+            throw error
+        }
+    }
 }
 
 export default api;
