@@ -6,14 +6,19 @@
       "autoria": "EDU"
     },
     {
+      "id": "s_2WW0J2eIo",
       "conteudo": "E agora?",
-      "autoria": "DEV1",
-      "id": "s_2WW0J2eIo"
+      "autoria": "DEV1"
     },
     {
       "conteudo": "   Estou indo embora",
       "autoria": "EDU",
       "id": "Yhdv-KZ5Q38"
+    },
+    {
+      "conteudo": "Vou testar a aplicação          ",
+      "autoria": "DEV",
+      "id": "4ekE5aB0pug"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
